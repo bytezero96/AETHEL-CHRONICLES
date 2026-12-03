@@ -1,0 +1,81 @@
+
+/* =========================================
+   AETHEL CHRONICLES
+   BATTLE VISUAL SYSTEM
+========================================= */
+
+.battle-arena {
+    position: relative;
+    min-height: 500px;
+    background:
+        radial-gradient(ellipse at center, rgba(61, 102, 126, .18), transparent 65%),
+        linear-gradient(145deg, #172331, #101720);
+    border: 1px solid var(--border);
+    padding: 25px;
+}
+
+.battle-side {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: rgba(10, 15, 22, .65);
+    border: 1px solid var(--border);
+}
+
+.battle-side strong {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+}
+
+.battle-side span {
+    color: var(--gold);
+    font-size: 11px;
+}
+
+.battle-field {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin: 20px 0;
+    min-height: 140px;
+    align-items: center;
+}
+
+.battle-slot {
+    aspect-ratio: .7;
+    border: 1px dashed rgba(198, 166, 107, .25);
+    background: rgba(255, 255, 255, .015);
+    display: grid;
+    place-items: center;
+    color: rgba(198, 166, 107, .35);
+}
+
+.battle-slot:hover {
+    background: rgba(198, 166, 107, .08);
+}
+
+.battle-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+    padding: 15px;
+    border-top: 1px solid var(--border);
+}
+
+.battle-energy {
+    color: var(--blue);
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .battle-arena {
+        padding: 10px;
+    }
+
+    .battle-field {
+        gap: 5px;
+    }
+}
