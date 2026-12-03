@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#10151d">
+    <meta name="description" content="Aethel Chronicles - Fantasy Trading Card RPG">
+
+    <title>Aethel Chronicles</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/battle.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-symbol">✧</div>
+
+            <div>
+                <h1>AETHEL</h1>
+                <span>CHRONICLES</span>
+            </div>
+        </div>
+
+        <div class="sidebar-label">MENU PRINCIPAL</div>
+
+        <nav class="main-nav">
+
+            <button class="nav-item active" data-page="dashboard">
+                <span>⌂</span>
+                <span>Visão geral</span>
+            </button>
+
+            <button class="nav-item" data-page="collection">
+                <span>▤</span>
+                <span>Coleção</span>
+            </button>
+
+            <button class="nav-item" data-page="deck">
+                <span>▣</span>
+                <span>Deck Builder</span>
+            </button>
+
+            <button class="nav-item" data-page="campaign">
+                <span>⚑</span>
+                <span>Campanha</span>
+            </button>
+
+            <button class="nav-item" data-page="battle">
+                <span>⚔</span>
+                <span>Batalha</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-label">JOGADOR</div>
+
+        <div class="player-profile">
+
+            <div class="player-avatar">A</div>
+
+            <div class="player-info">
+                <strong>Adventurer</strong>
+                <span>Nível 01</span>
+            </div>
+
+            <span class="profile-status"></span>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="realm-card">
+                <span class="realm-icon">✧</span>
+                <strong>THE SHATTERED REALMS</strong>
+                <p>Uma nova jornada começa.</p>
+            </div>
+
+            <span class="version">ALPHA 0.1.0</span>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                <span>THE SHATTERED REALMS</span>
+                <span class="breadcrumb-separator">/</span>
+                <strong id="currentPageName">VISÃO GERAL</strong>
+            </div>
+
+            <div class="topbar-actions">
+
+                <div class="currency">
+                    <span>◈</span>
+                    <strong id="goldAmount">250</strong>
+                </div>
+
+                <div class="currency">
+                    <span>✧</span>
+                    <strong id="crystalAmount">50</strong>
+                </div>
+
+                <button class="profile-button" aria-label="Perfil">
+                    A
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+
+        <section class="page active" id="dashboard">
+
+            <div class="welcome-section">
+
+                <div>
+                    <span class="eyebrow">WELCOME TO THE SHATTERED REALMS</span>
+
+                    <h2>Seu destino começa <br>
+                        <span>nestas terras.</span>
+                    </h2>
+
+                    <p>
+                        Reúna suas forças, construa seu deck e enfrente
+                        os perigos dos reinos fragmentados.
+                    </p>
+
+                    <button class="primary-button" data-navigate="campaign">
+                        <span>⚔</span>
+                        CONTINUAR JORNADA
+                    </button>
+                </div>
+
+                <div class="welcome-decoration">
+                    <div class="rune-circle">✧</div>
+                    <span>AETHEL</span>
+                </div>
+
+            </div>
+
+
+            <!-- STATS -->
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">SEU PROGRESSO</span>
+                    <h3>Resumo da jornada</h3>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span class="stat-icon">▤</span>
+                    <span class="stat-label">CARTAS COLETADAS</span>
+                    <strong id="collectedCount">06</strong>
+                    <small>Cartas disponíveis</small>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon">⚔</span>
+                    <span class="stat-label">VITÓRIAS</span>
+                    <strong id="victoryCount">00</strong>
+                    <small>Combates vencidos</small>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon">◈</span>
+                    <span class="stat-label">NÍVEL</span>
+                    <strong id="playerLevel">01</strong>
+                    <small id="playerXp">0 / 100 XP</small>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon">♜</span>
+                    <span class="stat-label">DECKS</span>
+                    <strong id="deckCount">00</strong>
+                    <small>Baralhos criados</small>
+                </div>
+
+            </div>
+
+
+            <!-- FEATURED -->
+
+            <div class="section-heading featured-heading">
+
+                <div>
+                    <span class="eyebrow">YOUR COLLECTION</span>
+                    <h3>Cartas em destaque</h3>
+                </div>
+
+                <button class="text-button" data-navigate="collection">
+                    VER COLEÇÃO →
+                </button>
+
+            </div>
+
+            <div class="featured-cards" id="featuredCards"></div>
+
+
+            <!-- CAMPAIGN -->
+
+            <div class="campaign-banner">
+
+                <div class="campaign-content">
+                    <span class="eyebrow">CHAPTER I · THE BEGINNING</span>
+
+                    <h3>O despertar dos reinos</h3>
+
+                    <p>
+                        Uma antiga força começa a despertar.
+                        Explore as terras esquecidas e descubra
+                        o que está por trás da ruptura.
+                    </p>
+
+                    <button class="secondary-button" data-navigate="campaign">
+                        EXPLORAR CAMPANHA
+                    </button>
+                </div>
+
+                <div class="campaign-symbol">✧</div>
+
+            </div>
+
+        </section>
+
+
+        <!-- COLLECTION -->
+
+        <section class="page" id="collection">
+
+            <div class="page-header">
+                <div>
+                    <span class="eyebrow">CARD LIBRARY</span>
+                    <h2>Sua coleção</h2>
+                    <p>Descubra, organize e conheça suas cartas.</p>
+                </div>
+
+                <div class="collection-total">
+                    <strong id="collectionTotal">06</strong>
+                    <span>CARTAS</span>
+                </div>
+            </div>
+
+            <div class="collection-toolbar">
+
+                <input
+                    type="search"
+                    id="cardSearch"
+                    placeholder="Pesquisar cartas..."
+                >
+
+                <select id="rarityFilter">
+                    <option value="all">Todas as raridades</option>
+                    <option value="common">Comum</option>
+                    <option value="rare">Rara</option>
+                    <option value="epic">Épica</option>
+                    <option value="legendary">Lendária</option>
+                </select>
+
+                <select id="elementFilter">
+                    <option value="all">Todos os atributos</option>
+                    <option value="water">Água</option>
+                    <option value="fire">Fogo</option>
+                    <option value="earth">Terra</option>
+                    <option value="wind">Ar</option>
+                    <option value="light">Luz</option>
+                    <option value="dark">Trevas</option>
+                </select>
+
+            </div>
+
+            <div class="collection-grid" id="collectionGrid"></div>
+
+            <div class="empty-state hidden" id="emptyCollection">
+                <span>◇</span>
+                <h3>Nenhuma carta encontrada</h3>
+                <p>Tente alterar os filtros da sua pesquisa.</p>
+            </div>
+
+        </section>
+
+
+        <!-- DECK BUILDER -->
+
+        <section class="page" id="deck">
+
+            <div class="page-header">
+                <div>
+                    <span class="eyebrow">STRATEGIC PREPARATION</span>
+                    <h2>Deck Builder</h2>
+                    <p>Prepare suas estratégias para os próximos confrontos.</p>
+                </div>
+            </div>
+
+            <div class="placeholder-panel">
+                <span>▣</span>
+                <h3>Construção de decks</h3>
+                <p>
+                    O sistema de montagem de baralhos será desenvolvido
+                    na próxima etapa.
+                </p>
+                <span class="development-label">EM DESENVOLVIMENTO</span>
+            </div>
+
+        </section>
+
+
+        <!-- CAMPAIGN -->
+
+        <section class="page" id="campaign">
+
+            <div class="page-header">
+                <div>
+                    <span class="eyebrow">THE SHATTERED REALMS</span>
+                    <h2>Campanha</h2>
+                    <p>Explore os territórios e enfrente seus guardiões.</p>
+                </div>
+            </div>
+
+            <div class="chapter-card">
+
+                <div class="chapter-number">CHAPTER I</div>
+
+                <h3>O despertar dos reinos</h3>
+
+                <p>
+                    Uma antiga ruptura dividiu o mundo.
+                    Criaturas desconhecidas começaram a surgir
+                    nas fronteiras de Aethel.
+                </p>
+
+                <button class="primary-button" data-navigate="battle">
+                    INICIAR PRIMEIRA BATALHA
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- BATTLE -->
+
+        <section class="page" id="battle">
+
+            <div class="page-header">
+                <div>
+                    <span class="eyebrow">COMBAT ARENA</span>
+                    <h2>Campo de batalha</h2>
+                    <p>Prepare-se para enfrentar os perigos de Aethel.</p>
+                </div>
+            </div>
+
+            <div class="placeholder-panel">
+                <span>⚔</span>
+                <h3>Arena de combate</h3>
+                <p>
+                    O sistema de batalha híbrido será implementado
+                    na etapa de combate.
+                </p>
+                <span class="development-label">EM DESENVOLVIMENTO</span>
+            </div>
+
+        </section>
+
+        <footer class="app-footer">
+            AETHEL CHRONICLES <span>·</span> ALPHA 0.1.0
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- CARD MODAL -->
+
+<div class="modal-overlay hidden" id="cardModal">
+
+    <div class="modal-content">
+
+        <button class="modal-close" id="closeModal">×</button>
+
+        <div id="modalCardContent"></div>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="js/data/cards.js"></script>
+<script src="js/core/storage.js"></script>
+<script src="js/core/navigation.js"></script>
+<script src="js/systems/collection.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
