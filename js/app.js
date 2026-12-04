@@ -2,7 +2,7 @@
 /* =========================================
    AETHEL CHRONICLES
    APPLICATION CORE
-   Version: 0.1.0
+   Version: 0.2.0
 ========================================= */
 
 window.AETHEL_GAME = {
@@ -13,19 +13,40 @@ window.AETHEL_GAME = {
 
         console.log("Aethel Chronicles initializing...");
 
-        // Load player data
+        // 1. Load player data
         this.save = window.AETHEL_STORAGE.load();
 
-        // Initialize navigation
+        if (!this.save) {
+            console.error("Unable to load player data.");
+            return;
+        }
+
+        // Ensure required save structures exist
+        if (!Array.isArray(this.save.decks)) {
+            this.save.decks = [];
+        }
+
+        if (!Array.isArray(this.save.collection)) {
+            this.save.collection = [];
+        }
+
+        // 2. Initialize navigation
         window.AETHEL_NAVIGATION.init();
 
-        // Initialize collection
+        // 3. Initialize collection
         window.AETHEL_COLLECTION.init();
 
-        // Render dashboard
+        // 4. Initialize deck builder
+        if (window.AETHEL_DECK_BUILDER) {
+            window.AETHEL_DECK_BUILDER.init();
+        } else {
+            console.warn("Deck Builder system not found.");
+        }
+
+        // 5. Render dashboard featured cards
         window.AETHEL_COLLECTION.renderFeatured();
 
-        // Update player information
+        // 6. Update player information
         this.updateDashboard();
 
         console.log("Aethel Chronicles ready.");
@@ -34,30 +55,63 @@ window.AETHEL_GAME = {
 
     updateDashboard() {
 
+        if (!this.save || !this.save.player) return;
+
         const player = this.save.player;
 
-        document.getElementById("goldAmount").textContent =
-            player.gold;
+        // Gold
+        const goldAmount = document.getElementById("goldAmount");
 
-        document.getElementById("crystalAmount").textContent =
-            player.crystals;
+        if (goldAmount) {
+            goldAmount.textContent = player.gold ?? 0;
+        }
 
-        document.getElementById("victoryCount").textContent =
-            player.victories.toString().padStart(2, "0");
+        // Crystals
+        const crystalAmount = document.getElementById("crystalAmount");
 
-        document.getElementById("playerLevel").textContent =
-            player.level.toString().padStart(2, "0");
+        if (crystalAmount) {
+            crystalAmount.textContent = player.crystals ?? 0;
+        }
 
-        document.getElementById("playerXp").textContent =
-            `${player.xp} / 100 XP`;
+        // Victories
+        const victoryCount = document.getElementById("victoryCount");
 
-        document.getElementById("deckCount").textContent =
-            this.save.decks.length.toString().padStart(2, "0");
+        if (victoryCount) {
+            victoryCount.textContent =
+                (player.victories ?? 0).toString().padStart(2, "0");
+        }
 
+        // Player level
+        const playerLevel = document.getElementById("playerLevel");
+
+        if (playerLevel) {
+            playerLevel.textContent =
+                (player.level ?? 1).toString().padStart(2, "0");
+        }
+
+        // Player XP
+        const playerXp = document.getElementById("playerXp");
+
+        if (playerXp) {
+            playerXp.textContent =
+                `${player.xp ?? 0} / 100 XP`;
+        }
+
+        // Deck count
+        const deckCount = document.getElementById("deckCount");
+
+        if (deckCount) {
+            deckCount.textContent =
+                (this.save.decks?.length ?? 0)
+                    .toString()
+                    .padStart(2, "0");
+        }
+
+        // Player name
         const profileName = document.querySelector(".player-info strong");
 
         if (profileName) {
-            profileName.textContent = player.name;
+            profileName.textContent = player.name || "Adventurer";
         }
 
     },
@@ -66,18 +120,23 @@ window.AETHEL_GAME = {
 
         if (!Number.isFinite(amount) || amount <= 0) return;
 
+        if (!this.save || !this.save.player) return;
+
         const player = this.save.player;
 
-        player.xp += amount;
+        player.xp = (Number(player.xp) || 0) + amount;
 
         while (player.xp >= 100) {
 
             player.xp -= 100;
-            player.level++;
+            player.level = (Number(player.level) || 1) + 1;
 
-            player.gold += 50;
+            player.gold = (Number(player.gold) || 0) + 50;
 
-            console.log("Level up! Current level:", player.level);
+            console.log(
+                "Level up! Current level:",
+                player.level
+            );
 
         }
 
@@ -86,6 +145,8 @@ window.AETHEL_GAME = {
     },
 
     persist() {
+
+        if (!this.save) return;
 
         window.AETHEL_STORAGE.save(this.save);
 
@@ -96,7 +157,9 @@ window.AETHEL_GAME = {
 };
 
 
-// Start application
+// =========================================
+// APPLICATION START
+// =========================================
 
 document.addEventListener("DOMContentLoaded", () => {
 
