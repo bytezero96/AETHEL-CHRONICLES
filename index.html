@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,6 +16,7 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+    <!-- STYLESHEETS -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/cards.css">
     <link rel="stylesheet" href="css/battle.css">
@@ -94,7 +96,7 @@
                 <p>Uma nova jornada começa.</p>
             </div>
 
-            <span class="version">ALPHA 0.1.0</span>
+            <span class="version">ALPHA 0.2.0</span>
 
         </div>
 
@@ -143,7 +145,8 @@
                 <div>
                     <span class="eyebrow">WELCOME TO THE SHATTERED REALMS</span>
 
-                    <h2>Seu destino começa <br>
+                    <h2>
+                        Seu destino começa <br>
                         <span>nestas terras.</span>
                     </h2>
 
@@ -226,7 +229,7 @@
             <div class="featured-cards" id="featuredCards"></div>
 
 
-            <!-- CAMPAIGN -->
+            <!-- CAMPAIGN BANNER -->
 
             <div class="campaign-banner">
 
@@ -314,21 +317,231 @@
         <section class="page" id="deck">
 
             <div class="page-header">
+
                 <div>
                     <span class="eyebrow">STRATEGIC PREPARATION</span>
                     <h2>Deck Builder</h2>
-                    <p>Prepare suas estratégias para os próximos confrontos.</p>
+                    <p>
+                        Monte suas estratégias e prepare suas tropas
+                        para os desafios de Aethel.
+                    </p>
                 </div>
+
+                <button class="primary-button" id="createDeckBtn">
+                    + NOVO DECK
+                </button>
+
             </div>
 
-            <div class="placeholder-panel">
-                <span>▣</span>
-                <h3>Construção de decks</h3>
-                <p>
-                    O sistema de montagem de baralhos será desenvolvido
-                    na próxima etapa.
-                </p>
-                <span class="development-label">EM DESENVOLVIMENTO</span>
+
+            <div class="deck-workspace">
+
+
+                <!-- DECK SIDEBAR -->
+
+                <aside class="deck-sidebar">
+
+                    <div class="deck-sidebar-heading">
+                        <span>SEUS BARALHOS</span>
+                        <strong id="deckListCount">00</strong>
+                    </div>
+
+                    <div id="deckList" class="deck-list"></div>
+
+                    <div class="deck-sidebar-footer">
+                        <span>DECKS SALVOS</span>
+
+                        <small>
+                            Seus baralhos são armazenados
+                            neste dispositivo.
+                        </small>
+                    </div>
+
+                </aside>
+
+
+                <!-- DECK EDITOR -->
+
+                <div class="deck-editor">
+
+
+                    <!-- HEADER -->
+
+                    <div class="deck-editor-header">
+
+                        <div>
+                            <span class="eyebrow">DECK SELECIONADO</span>
+
+                            <input
+                                id="deckNameInput"
+                                class="deck-name-input"
+                                type="text"
+                                maxlength="30"
+                                placeholder="Nome do baralho"
+                            >
+                        </div>
+
+                        <button
+                            id="deleteDeckBtn"
+                            class="deck-delete-button"
+                        >
+                            EXCLUIR
+                        </button>
+
+                    </div>
+
+
+                    <!-- PROGRESS -->
+
+                    <div class="deck-progress">
+
+                        <div class="deck-progress-info">
+                            <span>COMPOSIÇÃO DO BARALHO</span>
+                            <strong id="deckCardCount">00 / 30</strong>
+                        </div>
+
+                        <div class="deck-progress-track">
+                            <div id="deckProgressFill"></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="deck-content">
+
+
+                        <!-- SELECTED CARDS -->
+
+                        <section class="deck-selected-section">
+
+                            <div class="deck-section-heading">
+
+                                <h3>Cartas selecionadas</h3>
+
+                                <span id="deckUniqueCount">
+                                    0 tipos
+                                </span>
+
+                            </div>
+
+                            <div
+                                id="selectedDeckCards"
+                                class="selected-deck-cards"
+                            ></div>
+
+                            <div
+                                id="emptyDeck"
+                                class="deck-empty-state"
+                            >
+
+                                <span>♜</span>
+
+                                <h3>Seu baralho está vazio</h3>
+
+                                <p>
+                                    Adicione cartas da coleção
+                                    para começar a montar sua estratégia.
+                                </p>
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- COLLECTION -->
+
+                        <section class="deck-collection-section">
+
+                            <div class="deck-section-heading">
+
+                                <div>
+                                    <h3>Sua coleção</h3>
+
+                                    <p>
+                                        Selecione as cartas disponíveis
+                                        para seu baralho.
+                                    </p>
+                                </div>
+
+                                <span id="availableCardCount">
+                                    00 CARTAS
+                                </span>
+
+                            </div>
+
+
+                            <!-- FILTERS -->
+
+                            <div class="deck-filters">
+
+                                <input
+                                    type="search"
+                                    id="deckSearch"
+                                    placeholder="Pesquisar carta..."
+                                >
+
+                                <select id="deckElementFilter">
+
+                                    <option value="all">
+                                        Todos os atributos
+                                    </option>
+
+                                    <option value="water">Água</option>
+                                    <option value="fire">Fogo</option>
+                                    <option value="earth">Terra</option>
+                                    <option value="wind">Ar</option>
+                                    <option value="light">Luz</option>
+                                    <option value="dark">Trevas</option>
+
+                                </select>
+
+
+                                <select id="deckRarityFilter">
+
+                                    <option value="all">
+                                        Todas as raridades
+                                    </option>
+
+                                    <option value="common">Comum</option>
+                                    <option value="rare">Rara</option>
+                                    <option value="epic">Épica</option>
+                                    <option value="legendary">Lendária</option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- AVAILABLE CARDS -->
+
+                            <div
+                                id="availableDeckCards"
+                                class="available-deck-cards"
+                            ></div>
+
+
+                            <!-- EMPTY COLLECTION -->
+
+                            <div
+                                id="emptyDeckCollection"
+                                class="deck-empty-state hidden"
+                            >
+
+                                <h3>Nenhuma carta encontrada</h3>
+
+                                <p>
+                                    Experimente modificar os filtros
+                                    da sua pesquisa.
+                                </p>
+
+                            </div>
+
+                        </section>
+
+                    </div>
+
+                </div>
+
             </div>
 
         </section>
@@ -339,11 +552,15 @@
         <section class="page" id="campaign">
 
             <div class="page-header">
+
                 <div>
                     <span class="eyebrow">THE SHATTERED REALMS</span>
                     <h2>Campanha</h2>
-                    <p>Explore os territórios e enfrente seus guardiões.</p>
+                    <p>
+                        Explore os territórios e enfrente seus guardiões.
+                    </p>
                 </div>
+
             </div>
 
             <div class="chapter-card">
@@ -372,27 +589,41 @@
         <section class="page" id="battle">
 
             <div class="page-header">
+
                 <div>
                     <span class="eyebrow">COMBAT ARENA</span>
                     <h2>Campo de batalha</h2>
-                    <p>Prepare-se para enfrentar os perigos de Aethel.</p>
+                    <p>
+                        Prepare-se para enfrentar os perigos de Aethel.
+                    </p>
                 </div>
+
             </div>
 
             <div class="placeholder-panel">
+
                 <span>⚔</span>
+
                 <h3>Arena de combate</h3>
+
                 <p>
                     O sistema de batalha híbrido será implementado
                     na etapa de combate.
                 </p>
-                <span class="development-label">EM DESENVOLVIMENTO</span>
+
+                <span class="development-label">
+                    EM DESENVOLVIMENTO
+                </span>
+
             </div>
 
         </section>
 
+
+        <!-- FOOTER -->
+
         <footer class="app-footer">
-            AETHEL CHRONICLES <span>·</span> ALPHA 0.1.0
+            AETHEL CHRONICLES <span>·</span> ALPHA 0.2.0
         </footer>
 
     </main>
@@ -417,12 +648,20 @@
 
 <!-- JAVASCRIPT -->
 
+<!-- DATA -->
 <script src="js/data/cards.js"></script>
+
+<!-- CORE -->
 <script src="js/core/storage.js"></script>
 <script src="js/core/navigation.js"></script>
+
+<!-- SYSTEMS -->
 <script src="js/systems/collection.js"></script>
 <script src="js/systems/deck-builder.js"></script>
+
+<!-- APPLICATION -->
 <script src="js/app.js"></script>
 
 </body>
+
 </html>
